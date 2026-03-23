@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  /* background, text color, max-width layout */
+  font-family: 'Dana Serif', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+
+}
+
+h1 {
+  /* size, spacing, maybe a color */
+  font-size: 2.5em;   
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+  text-decoration: underline;
+
+
+}
+
+.food-card {
+  /* border, padding, border-radius, maybe a shadow */
+  /* this className needs to match what you used in FoodCard.jsx */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin: 10px;
+
+}
+
+.food-list {
+  /* display: grid or flex to lay cards out nicely */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+
+}
+
+input, button {
+  /* consistent styling */
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  font-size: 16px;
+}
