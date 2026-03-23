@@ -23,7 +23,9 @@ h1 {
   color: #333;
   text-align: center;
   text-decoration: underline;
-
+ /* text-decoration-color: #ff6347; */ 
+ /* Optional: adds a color to the underline */
+ /*hfjo*/
 
 }
 
