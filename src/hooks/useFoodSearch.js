@@ -1,0 +1,41 @@
+import { useState } from 'react'
+import axios from 'axios'
+
+function useFoodSearch() {
+  const [results, setResults] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  const searchFood = async (query) => {
+    setLoading(true)
+    setError(null)
+
+    try {
+      const res = await axios.get(
+        'https://world.openfoodfacts.org/cgi/search.pl',
+        {
+          params: {
+            search_terms: query,
+            json: 1,
+            page_size: 10,
+          },
+        }
+      )
+
+      const filtered = res.data.products.filter(
+        (item) => item.product_name && item.nutriments
+      )
+
+      setResults(filtered)
+    } catch (err) {
+      setError('Something went wrong')
+      setResults([])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return { results, loading, error, searchFood }
+}
+
+export default useFoodSearch
