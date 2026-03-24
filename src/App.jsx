@@ -1,61 +1,61 @@
-import React, { useState } from "react";
-import SearchBar from "./components/SearchBar";
-import FoodList from "./components/FoodList";
+import { Routes, Route } from 'react-router-dom'
+import { useReducer } from 'react'
+import NavBar from './components/NavBar'
+import HomePage from './pages/HomePage'
+import DetailPage from './pages/DetailPage'
+import SavedPage from './pages/SavedPage'
+
+// Reducer
+function savedReducer(state, action) {
+  switch (action.type) {
+    case 'ADD':
+      // prevent duplicates
+      if (state.find(item => item.code === action.product.code)) {
+        return state
+      }
+      return [...state, action.product]
+
+    case 'REMOVE':
+      return state.filter(item => item.code !== action.code)
+
+    default:
+      return state
+  }
+}
 
 function App() {
-  const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [hasSearched, setHasSearched] = useState(false);
-
-  const handleSearch = async (query) => {
-    setLoading(true);
-    setHasSearched(true);
-
-    try {
-      const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(
-        query
-      )}&json=1&page_size=10`;
-
-      const response = await fetch(url);
-      const data = await response.json();
-
-      const filteredProducts = data.products.filter(
-        (p) => p.product_name && p.product_name.trim() !== ""
-      );
-
-      setResults(filteredProducts);
-    } catch (error) {
-      console.error("Something went wrong:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [savedItems, dispatch] = useReducer(savedReducer, [])
 
   return (
     <div>
-      <h1>🥗 FoodFacts</h1>
+      <NavBar savedCount={savedItems.length} /> 
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
 
-      <SearchBar onSearch={handleSearch} />
+          <Route
+            path="/product/:barcode"
+            element={
+              <DetailPage
+                savedItems={savedItems}
+                dispatch={dispatch}
+              />
+            }
+          />
 
-      {/* 🧊 Before search */}
-      {!loading && !hasSearched && (
-        <p>Search for a food above to see its nutrition info.</p>
-      )}
-
-      {/* ⏳ Loading */}
-      {loading && <p>Loading...</p>}
-
-      {/* ❌ After search but no results */}
-      {!loading && hasSearched && results.length === 0 && (
-        <p>No results found. Try a different search.</p>
-      )}
-
-      {/* ✅ Results */}
-      {!loading && results.length > 0 && (
-        <FoodList products={results} />
-      )}
+          <Route
+            path="/saved"
+            element={
+              <SavedPage
+                savedItems={savedItems}
+                dispatch={dispatch}
+              />
+            }
+          />
+        </Routes>
+      </main>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
