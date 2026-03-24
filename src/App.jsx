@@ -28,7 +28,7 @@ function App() {
 
   return (
     <div>
-      <NavBar />
+      <NavBar savedCount={savedItems.length} /> 
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />

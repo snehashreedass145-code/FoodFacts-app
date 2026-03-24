@@ -11,7 +11,7 @@ function useFoodSearch() {
     setError(null)
 
     try {
-      const res = await axios.get(
+      const response = await axios.get(
         'https://world.openfoodfacts.org/cgi/search.pl',
         {
           params: {
@@ -22,13 +22,23 @@ function useFoodSearch() {
         }
       )
 
-      const filtered = res.data.products.filter(
-        (item) => item.product_name && item.nutriments
+      // ✅ IMPORTANT FILTER (most common error area)
+      const filtered = response.data.products.filter(
+        (item) =>
+          item.product_name &&
+          item.brands &&
+          item.nutriments
       )
 
       setResults(filtered)
     } catch (err) {
-      setError('Something went wrong')
+      if (err.response) {
+        setError(`Server error: ${err.response.status}`)
+      } else if (err.request) {
+        setError('Network error. Check your connection.')
+      } else {
+        setError('Something went wrong.')
+      }
       setResults([])
     } finally {
       setLoading(false)
